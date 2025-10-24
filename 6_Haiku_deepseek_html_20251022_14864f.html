@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Arte del Haiku: Técnica y Tradición</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+JP:wght@400;500&display=swap');
+        
+        :root {
+            --color-primary: #2c5530;
+            --color-secondary: #5d4037;
+            --color-accent: #8d6e63;
+            --color-light: #f5f1e8;
+            --color-paper: #fefcf5;
+            --color-dark: #3e2723;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 4rem;
+            --border-radius: 4px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            line-height: 1.7;
+            color: var(--color-dark);
+            background-color: var(--color-light);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(253, 239, 132, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(253, 239, 132, 0.05) 0%, transparent 20%);
+            padding: 0;
+        }
+        
+        .page-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--color-paper);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: var(--spacing-xl) 0 var(--spacing-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before, header::after {
+            content: "❖";
+            position: absolute;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 8rem;
+        }
+        
+        header::before {
+            top: 20px;
+            left: 10%;
+        }
+        
+        header::after {
+            bottom: 20px;
+            right: 10%;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::before, h1::after {
+            content: "✽";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.5rem;
+        }
+        
+        h1::before {
+            left: -40px;
+        }
+        
+        h1::after {
+            right: -40px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        nav {
+            background-color: var(--color-secondary);
+            padding: var(--spacing-sm) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 var(--spacing-md);
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius);
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+        
+        .container {
+            padding: var(--spacing-xl) var(--spacing-lg);
+        }
+        
+        section {
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid #e0d9cc;
+        }
+        
+        section::before {
+            content: "※";
+            position: absolute;
+            top: -10px;
+            left: 0;
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+        
+        h2 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            font-weight: 600;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--color-accent);
+            position: relative;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background-color: var(--color-secondary);
+        }
+        
+        h3 {
+            color: var(--color-secondary);
+            margin: var(--spacing-lg) 0 var(--spacing-md);
+            font-weight: 600;
+            font-size: 1.5rem;
+            position: relative;
+            padding-left: var(--spacing-md);
+            letter-spacing: 0.5px;
+        }
+        
+        h3::before {
+            content: "❧";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+        }
+        
+        p {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.1rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        .highlight-box {
+            background-color: var(--color-light);
+            border-left: 4px solid var(--color-accent);
+            padding: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            position: relative;
+            font-style: italic;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .highlight-box::before, .highlight-box::after {
+            content: "“";
+            position: absolute;
+            color: var(--color-accent);
+            font-size: 3rem;
+            font-family: serif;
+            opacity: 0.3;
+        }
+        
+        .highlight-box::before {
+            top: 5px;
+            left: 10px;
+        }
+        
+        .highlight-box::after {
+            content: "”";
+            bottom: -15px;
+            right: 10px;
+        }
+        
+        .haiku-example {
+            text-align: center;
+            font-style: italic;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            background-color: var(--color-light);
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            position: relative;
+            border: 1px solid #e0d9cc;
+            box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .haiku-example::before, .haiku-example::after {
+            content: "♢";
+            position: absolute;
+            color: var(--color-accent);
+            font-size: 1.5rem;
+        }
+        
+        .haiku-example::before {
+            top: 10px;
+            left: 15px;
+        }
+        
+        .haiku-example::after {
+            bottom: 10px;
+            right: 15px;
+        }
+        
+        .haiku-author {
+            text-align: right;
+            margin-top: var(--spacing-sm);
+            font-weight: 500;
+            color: var(--color-secondary);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .card {
+            background-color: var(--color-light);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e0d9cc;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            color: var(--color-primary);
+            margin-top: 0;
+            padding-left: 0;
+        }
+        
+        .card h3::before {
+            content: none;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: var(--spacing-lg) auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--color-accent);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--color-paper);
+            border: 4px solid var(--color-secondary);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: var(--spacing-md);
+            background-color: var(--color-light);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0d9cc;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-lg) 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0d9cc;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid #e0d9cc;
+        }
+        
+        .comparison-table th {
+            background-color: var(--color-light);
+            color: var(--color-primary);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: rgba(141, 110, 99, 0.05);
+        }
+        
+        .haiku-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .haiku-item {
+            padding: var(--spacing-md);
+            border-left: 3px solid var(--color-accent);
+            background-color: var(--color-light);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .haiku-period {
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--color-accent);
+            padding-bottom: 5px;
+        }
+        
+        .song-example {
+            background-color: #f8f5f0;
+            border-left: 4px solid var(--color-secondary);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .song-title {
+            font-weight: bold;
+            color: var(--color-dark);
+            letter-spacing: 0.5px;
+        }
+        
+        .song-artist {
+            font-style: italic;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-secondary);
+        }
+        
+        .ornamental-divider {
+            text-align: center;
+            margin: var(--spacing-xl) 0;
+            color: var(--color-accent);
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+        }
+        
+        .initial-cap {
+            float: left;
+            font-size: 4rem;
+            line-height: 3rem;
+            padding-top: 0.5rem;
+            padding-right: 0.5rem;
+            padding-left: 0;
+            font-weight: bold;
+            color: var(--color-primary);
+            font-family: 'Noto Serif JP', serif;
+        }
+        
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+            position: relative;
+        }
+        
+        footer::before {
+            content: "❖ ❖ ❖";
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            color: var(--color-accent);
+            font-size: 1.5rem;
+            letter-spacing: 15px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: var(--spacing-sm) 0;
+            }
+            
+            .haiku-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h1::before, h1::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <header>
+            <h1>El Arte del Haiku</h1>
+            <p class="subtitle">Técnica, tradición, bases y desarrollo de la poesía japonesa</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#introduccion">Introducción</a></li>
+                <li><a href="#tecnica">Técnica</a></li>
+                <li><a href="#tradicion">Tradición</a></li>
+                <li><a href="#conexion-china">Conexión China</a></li>
+                <li><a href="#bases">Bases Filosóficas</a></li>
+                <li><a href="#senderos">Senderos</a></li>
+                <li><a href="#canciones">Canciones Haiku</a></li>
+                <li><a href="#desarrollo">Desarrollo</a></li>
+            </ul>
+        </nav>
+        
+        <div class="container">
+            <section id="introduccion">
+                <h2>Introducción al Haiku</h2>
+                <p><span class="initial-cap">E</span>l haiku es una forma poética japonesa que captura la esencia de un momento en la naturaleza o en la vida cotidiana. Con una estructura concisa de solo tres versos, el haiku busca transmitir una emoción profunda o una revelación a través de la simplicidad y la sugerencia.</p>
+                
+                <div class="highlight-box">
+                    <p>Originado en Japón, el haiku ha trascendido fronteras y se ha convertido en una forma poética apreciada en todo el mundo por su capacidad para expresar lo universal a través de lo particular.</p>
+                </div>
+                
+                <p>Aunque aparentemente simple, el haiku requiere maestría para equilibrar forma, contenido y emoción dentro de sus limitaciones estructurales. Es un arte de decir mucho con pocas palabras, invitando al lector a completar el significado con su propia experiencia.</p>
+            </section>
+            
+            <div class="ornamental-divider">※ ※ ※</div>
+            
+            <section id="tecnica">
+                <h2>Técnica del Haiku</h2>
+                <p>La técnica del haiku se basa en reglas estrictas que guían su creación, aunque algunos poetas modernos han flexibilizado estas normas.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Estructura Silábica</h3>
+                        <p>En japonés, el haiku tradicional sigue un patrón de 5-7-5 moras (unidades fonéticas similares a sílabas). En español, se suele adaptar manteniendo la estructura de tres versos pero con mayor flexibilidad silábica.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Kigo (Palabra de Estación)</h3>
+                        <p>Todo haiku tradicional incluye un kigo, una palabra o frase que indica la estación del año. Esta referencia estacional conecta el poema con el ciclo natural y la tradición cultural.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Kireji (Palabra de Corte)</h3>
+                        <p>El kireji es una palabra que marca una pausa o separación en el poema, creando un contraste o giro que divide el haiku en dos partes que se complementan.</p>
+                    </div>
+                </div>
+                
+                <h3>Elementos Esenciales</h3>
+                <p>Además de las reglas formales, un buen haiku debe contener:</p>
+                <ul>
+                    <li><strong>Asombro:</strong> Una percepción fresca de la realidad</li>
+                    <li><strong>Presencia:</strong> Un enfoque en el momento actual</li>
+                    <li><strong>Economía:</strong> Uso preciso del lenguaje sin elementos superfluos</li>
+                    <li><strong>Naturalidad:</strong> Evitar el artificio y la intelectualización excesiva</li>
+                </ul>
+            </section>
+            
+            <div class="ornamental-divider">♢ ♢ ♢</div>
+            
+            <section id="tradicion">
+                <h2>Tradición del Haiku</h2>
+                <p>El haiku tiene sus raíces en formas poéticas japonesas más antiguas, evolucionando a lo largo de siglos hasta consolidarse como género independiente.</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Siglos VIII-XII</div>
+                            <h3>Orígenes: Waka y Renga</h3>
+                            <p>El haiku surge del waka, poema corto japonés, y especialmente del renga, poema encadenado compuesto por varios poetas. La primera estrofa del renga (hokku) sería el precursor directo del haiku.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Siglo XVII</div>
+                            <h3>Matsuo Bashō</h3>
+                            <p>Bashō elevó el hokku a forma artística independiente, enfatizando la profundidad espiritual y la conexión con la naturaleza. Sus viajes y diarios poéticos establecieron el haiku como género literario.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Siglos XVIII-XIX</div>
+                            <h3>Desarrollo y Diversificación</h3>
+                            <p>Poetas como Yosa Buson y Kobayashi Issa continuaron la tradición, cada uno con su estilo distintivo. Buson destacó por su imaginería pictórica, mientras Issa incorporó más elementos humanos y cotidianos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Siglo XX</div>
+                            <h3>Expansión Global</h3>
+                            <p>El haiku se difundió fuera de Japón, influyendo en movimientos literarios occidentales. Masaoka Shiki reformuló la tradición y acuñó el término "haiku" para distinguirlo del hokku más tradicional.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="ornamental-divider">❖ ❖ ❖</div>
+            
+            <section id="conexion-china">
+                <h2>Conexión con la Poesía China</h2>
+                <p>El desarrollo del haiku en Japón estuvo profundamente influenciado por la poesía china clásica, especialmente durante los periodos Heian y Kamakura.</p>
+                
+                <h3>Influencias de la Poesía Tang</h3>
+                <p>La poesía de la dinastía Tang (618-907 d.C.), especialmente la obra de poetas como Li Bai, Du Fu y Wang Wei, tuvo un impacto significativo en la literatura japonesa. Estos poetas chinos valoraban:</p>
+                
+                <ul>
+                    <li>La brevedad y concisión expresiva</li>
+                    <li>La representación de escenas naturales</li>
+                    <li>La sugerencia sobre la explicación directa</li>
+                    <li>La fusión de emoción y paisaje</li>
+                </ul>
+                
+                <h3>Adaptación Japonesa</h3>
+                <p>Los japoneses adaptaron estas influencias chinas creando formas propias como el waka y posteriormente el haiku. Mientras la poesía china tendía a ser más descriptiva y elaborada, los japoneses desarrollaron un estilo más minimalista y sugerente.</p>
+                
+                <div class="highlight-box">
+                    <p>El haiku representa la culminación de un proceso de simplificación y concentración que comenzó con la adaptación japonesa de las formas poéticas chinas.</p>
+                </div>
+                
+                <h3>Comparación entre Poesía China Clásica y Haiku</h3>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Poesía China Clásica</th>
+                            <th>Haiku Japonés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Estructura</td>
+                            <td>Variable, a menudo cuartetos u octavas</td>
+                            <td>Fija: 5-7-5 moras/sílabas</td>
+                        </tr>
+                        <tr>
+                            <td>Longitud</td>
+                            <td>Relativamente más extensa</td>
+                            <td>Extremadamente breve</td>
+                        </tr>
+                        <tr>
+                            <td>Temática</td>
+                            <td>Naturaleza, vida cortesana, filosofía</td>
+                            <td>Naturaleza, momentos cotidianos</td>
+                        </tr>
+                        <tr>
+                            <td>Enfoque</td>
+                            <td>Descripción elaborada</td>
+                            <td>Sugerencia minimalista</td>
+                        </tr>
+                        <tr>
+                            <td>Función social</td>
+                            <td>Cortesana, erudita</td>
+                            <td>Popular, accesible</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Influencias Filosóficas Compartidas</h3>
+                <p>Tanto la poesía china clásica como el haiku japonés están impregnados de principios filosóficos del budismo Chan (Zen en japonés) y del taoísmo. Ambas tradiciones valoran:</p>
+                
+                <ul>
+                    <li>La armonía con la naturaleza</li>
+                    <li>La apreciación de lo efímero</li>
+                    <li>La búsqueda de la iluminación a través de la observación</li>
+                    <li>El valor de la simplicidad y lo no dicho</li>
+                </ul>
+                
+                <p>Esta conexión filosófica explica por qué ambas formas poéticas, a pesar de sus diferencias estructurales, comparten una sensibilidad similar hacia la naturaleza y la condición humana.</p>
+            </section>
+            
+            <div class="ornamental-divider">※ ※ ※</div>
+            
+            <section id="bases">
+                <h2>Bases Filosóficas</h2>
+                <p>El haiku está profundamente influenciado por corrientes filosóficas y espirituales japonesas, especialmente el budismo zen y el sintoísmo.</p>
+                
+                <div class="highlight-box">
+                    <p>El haiku no es simplemente una descripción de la naturaleza, sino una expresión de la interconexión entre el ser humano y el mundo natural.</p>
+                </div>
+                
+                <h3>Principios Fundamentales</h3>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Wabi-Sabi</h3>
+                        <p>Apreciación de la belleza en la imperfección, la impermanencia y la simplicidad. El haiku valora lo humilde, lo efímero y lo incompleto.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Yūgen</h3>
+                        <p>Sentimiento de misterio y profundidad que trasciende la expresión verbal. El haiku sugiere más de lo que dice explícitamente.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Mono no Aware</h3>
+                        <p>Conciencia de la transitoriedad de las cosas y sensibilidad emocional ante el paso del tiempo. El haiku captura momentos fugaces con ternura y nostalgia.</p>
+                    </div>
+                </div>
+                
+                <h3>La Estética Zen en el Haiku</h3>
+                <p>La práctica del haiku comparte con el zen el énfasis en la atención plena, la percepción directa de la realidad y la expresión espontánea. Como el koan zen, el haiku puede contener una paradoja que invita a la reflexión más allá del pensamiento racional.</p>
+            </section>
+            
+            <div class="ornamental-divider">♢ ♢ ♢</div>
+            
+            <section id="senderos">
+                <h2>Senderos: Recorrido Cronológico del Haiku</h2>
+                <p>Un viaje a través de 30 haikus que muestran la evolución de esta forma poética desde sus orígenes hasta la actualidad.</p>
+                
+                <div class="haiku-columns">
+                    <div class="haiku-item">
+                        <div class="haiku-period">Siglo XVII - Matsuo Bashō</div>
+                        <div class="haiku-example">
+                            <p>Un viejo estanque;</p>
+                            <p>se zambulle una rana,</p>
+                            <p>ruido de agua.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>En este camino</p>
+                            <p>ya no viaja nadie;</p>
+                            <p>anochecer de otoño.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La cigarra canta</p>
+                            <p>sin saber que ya</p>
+                            <p>se acerca su fin.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La luna de invierno,</p>
+                            <p>llega hasta la cabaña</p>
+                            <p>de los melones.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La mariposa</p>
+                            <p>huye de la flor</p>
+                            <p>que se marchita.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="haiku-item">
+                        <div class="haiku-period">Siglo XVIII - Yosa Buson</div>
+                        <div class="haiku-example">
+                            <p>La luz de la luna</p>
+                            <p>atraviesa el bambú</p>
+                            <p>que crece en la noche.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La golondrina</p>
+                            <p>ha pasado; el río</p>
+                            <p>sigue fluyendo.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>Flores de ciruelo:</p>
+                            <p>el aroma sube</p>
+                            <p>hacia la luna llena.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El viento de otoño</p>
+                            <p>más blanco que las rocas</p>
+                            <p>de la montaña.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La mariposa</p>
+                            <p>vuela sobre el campo</p>
+                            <p>de mostaza en flor.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="haiku-item">
+                        <div class="haiku-period">Siglo XVIII-XIX - Kobayashi Issa</div>
+                        <div class="haiku-example">
+                            <p>En este mundo</p>
+                            <p>hasta los insectos cantan</p>
+                            <p>penas sin fin.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El rocío del mundo</p>
+                            <p>es el rocío del mundo,</p>
+                            <p>sin embargo, y sin embargo...</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La luciérnaga</p>
+                            <p>parpadea en la noche:</p>
+                            <p>mi soledad.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La rana disfruta</p>
+                            <p>cantando en el agua</p>
+                            <p>sin saber la lluvia.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El gorrión</p>
+                            <p>junto al gato dormido:</p>
+                            <p>primavera confiada.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="haiku-columns">
+                    <div class="haiku-item">
+                        <div class="haiku-period">Siglo XIX - Masaoka Shiki</div>
+                        <div class="haiku-example">
+                            <p>Gotas de rocío</p>
+                            <p>caen de la araña</p>
+                            <p>en el silencio.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El cuervo se posa</p>
+                            <p>en la rama seca;</p>
+                            <p>tarde de otoño.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La mariposa</p>
+                            <p>vuela hacia atrás</p>
+                            <p>en el viento.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La luna de otoño</p>
+                            <p>brilla sobre el tejado</p>
+                            <p>de mi casa vacía.</p>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El crisantemo</p>
+                            <p>blanco junto al amarillo:</p>
+                            <p>noche de luna.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="haiku-item">
+                        <div class="haiku-period">Siglo XX - Haiku Moderno</div>
+                        <div class="haiku-example">
+                            <p>La hoja que cae</p>
+                            <p>no elige su camino -</p>
+                            <p>viento de otoño.</p>
+                            <div class="haiku-author">- Santōka</div>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El tren nocturno</p>
+                            <p>silba en la distancia...</p>
+                            <p>estrella fugaz.</p>
+                            <div class="haiku-author">- Seishi</div>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La computadora</p>
+                            <p>parpadea en la oscuridad -</p>
+                            <p>grillo canta fuera.</p>
+                            <div class="haiku-author">- Contemporáneo</div>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El semáforo</p>
+                            <p>en rojo; la luciérnaga</p>
+                            <p>cruza la carretera.</p>
+                            <div class="haiku-author">- Contemporáneo</div>
+                        </div>
+                        <div class="haiku-example">
+                            <p>En la pantalla</p>
+                            <p>la luna llena brilla -</p>
+                            <p>verdadera afuera.</p>
+                            <div class="haiku-author">- Contemporáneo</div>
+                        </div>
+                    </div>
+                    
+                    <div class="haiku-item">
+                        <div class="haiku-period">Haiku en Español</div>
+                        <div class="haiku-example">
+                            <p>La mariposa</p>
+                            <p>revolotea y posa</p>
+                            <p>sobre una flor.</p>
+                            <div class="haiku-author">- Mario Benedetti</div>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El agua clara</p>
+                            <p>corre por la piedra</p>
+                            <p>sin prisa alguna.</p>
+                            <div class="haiku-author">- Octavio Paz</div>
+                        </div>
+                        <div class="haiku-example">
+                            <p>La hoja seca</p>
+                            <p>baila con el viento</p>
+                            <p>sin rumbo fijo.</p>
+                            <div class="haiku-author">- Jorge Luis Borges</div>
+                        </div>
+                        <div class="haiku-example">
+                            <p>El campanario</p>
+                            <p>en la noche serena -</p>
+                            <p>luna solitaria.</p>
+                            <div class="haiku-author">- Anónimo</div>
+                        </div>
+                        <div class="haiku-example">
+                            <p>En la ventana</p>
+                            <p>la lluvia escribe versos</p>
+                            <p>que el viento borra.</p>
+                            <div class="haiku-author">- Anónimo</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="ornamental-divider">❖ ❖ ❖</div>
+            
+            <section id="canciones">
+                <h2>Canciones con Espíritu de Haiku</h2>
+                <p>Algunas canciones contemporáneas capturan la esencia del haiku: brevedad, imágenes potentes y emoción contenida.</p>
+                
+                <div class="song-example">
+                    <div class="song-title">"Blackbird" - The Beatles</div>
+                    <div class="song-artist">Paul McCartney</div>
+                    <p>Blackbird singing in the dead of night<br>
+                    Take these broken wings and learn to fly<br>
+                    All your life<br>
+                    You were only waiting for this moment to arise</p>
+                    <p><em>Esta canción comparte con el haiku la imagen de un pájaro como símbolo de transformación y el momento preciso.</em></p>
+                </div>
+                
+                <div class="song-example">
+                    <div class="song-title">"The Sound of Silence" - Simon & Garfunkel</div>
+                    <div class="song-artist">Paul Simon</div>
+                    <p>Hello darkness, my old friend<br>
+                    I've come to talk with you again<br>
+                    Because a vision softly creeping<br>
+                    Left its seeds while I was sleeping</p>
+                    <p><em>La personificación del silencio y la imagen de visiones que se arrastran suavemente evocan la sensibilidad haiku.</em></p>
+                </div>
+                
+                <div class="song-example">
+                    <div class="song-title">"Both Sides Now" - Joni Mitchell</div>
+                    <div class="song-artist">Joni Mitchell</div>
+                    <p>Rows and flows of angel hair<br>
+                    And ice cream castles in the air<br>
+                    And feather canyons everywhere<br>
+                    I've looked at clouds that way</p>
+                    <p><em>Las imágenes efímeras de nubes como castillos de helado capturan la cualidad transitoria que valora el haiku.</em></p>
+                </div>
+                
+                <div class="song-example">
+                    <div class="song-title">"Fast Car" - Tracy Chapman</div>
+                    <div class="song-artist">Tracy Chapman</div>
+                    <p>You got a fast car<br>
+                    I want a ticket to anywhere<br>
+                    Maybe we make a deal<br>
+                    Maybe together we can get somewhere</p>
+                    <p><em>La brevedad de las frases y la imagen poderosa del coche rápido como símbolo de escape tienen calidad haiku.</em></p>
+                </div>
+                
+                <div class="song-example">
+                    <div class="song-title">"Hallelujah" - Leonard Cohen</div>
+                    <div class="song-artist">Leonard Cohen</div>
+                    <p>Well, maybe there's a God above<br>
+                    But all I've ever learned from love<br>
+                    Was how to shoot somebody who outdrew you</p>
+                    <p><em>La concisión y el giro sorprendente en estas líneas reflejan la técnica del kireji (corte) del haiku.</em></p>
+                </div>
+                
+                <div class="highlight-box">
+                    <p>Estas canciones, aunque no siguen la estructura formal del haiku, comparten su espíritu: capturan momentos efímeros, utilizan imágenes potentes y dejan espacio para la interpretación del oyente.</p>
+                </div>
+            </section>
+            
+            <div class="ornamental-divider">※ ※ ※</div>
+            
+            <section id="desarrollo">
+                <h2>Desarrollo del Haiku</h2>
+                <p>A lo largo de su historia, el haiku ha evolucionado manteniendo su esencia mientras se adaptaba a nuevos contextos culturales.</p>
+                
+                <h3>El Haiku en la Actualidad</h3>
+                <p>En el mundo contemporáneo, el haiku ha experimentado varias transformaciones:</p>
+                <ul>
+                    <li><strong>Haiku urbano:</strong> Incorpora elementos de la vida moderna y entornos urbanos</li>
+                    <li><strong>Haiku libre:</strong> Flexibiliza las reglas tradicionales de estructura y contenido</li>
+                    <li><strong>Haiku en otras lenguas:</strong> Adaptación a diferentes tradiciones poéticas y sistemas lingüísticos</li>
+                    <li><strong>Haiku digital:</strong> Nuevos formatos y plataformas para su creación y difusión</li>
+                </ul>
+                
+                <h3>El Futuro del Haiku</h3>
+                <p>El haiku continúa evolucionando mientras mantiene su capacidad para capturar la esencia de momentos significativos. Su brevedad lo hace especialmente adecuado para la comunicación contemporánea, donde la concisión es valorada.</p>
+                
+                <div class="highlight-box">
+                    <p>El haiku demuestra que la limitación formal puede ser una fuente de creatividad, no una restricción. Su futuro parece asegurado por su capacidad para adaptarse mientras preserva su núcleo esencial.</p>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>© 2023 - El Arte del Haiku | Una introducción a la poesía japonesa</p>
+            <p>Recursos educativos sobre técnica, tradición y filosofía del haiku</p>
+        </footer>
+    </div>
+</body>
+</html>
